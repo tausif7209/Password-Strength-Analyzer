@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Password Strength Analyzer — Real-time, 100% client-side password security analysis, pattern detection, and cryptographically secure password generation."
+  />
+  <title>Password Strength Analyzer | Client-Side Security Suite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Cybersecurity Background Glows -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="glow glow-blue"></div>
+    <div class="glow glow-purple"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="logo" aria-label="Password Strength Analyzer Home">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <rect x="9" y="10" width="6" height="5" rx="1" />
+            <path d="M10 10V8a2 2 0 1 1 4 0v2" />
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-title">PASSWORD STRENGTH</span>
+          <span class="logo-subtitle">ANALYZER</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <a href="#analyzer" class="nav-link">Analyzer</a>
+        <a href="#generator" class="nav-link">Generator</a>
+        <a href="#tips" class="nav-link">Security Tips</a>
+        <a href="#about" class="nav-link">About</a>
+        <span class="privacy-pill" title="All checks run locally in your browser">
+          <span class="status-dot" aria-hidden="true"></span>
+          Local Only
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Zero-Knowledge • 100% Browser-Based Analysis</span>
+        </div>
+
+        <h1 class="hero-title">How Strong Is Your Password?</h1>
+
+        <p class="hero-subtitle">
+          Test your password resilience in real time against entropy benchmarks, common dictionaries,
+          and predictable character patterns — without ever sending a single character over the network.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#analyzer" class="btn btn-primary">
+            <span>Analyze a Password</span>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#generator" class="btn btn-secondary">
+            <span>Generate Secure Password</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Password Analyzer Dashboard -->
+    <section class="section" id="analyzer" aria-labelledby="analyzerHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Real-Time Diagnostics</span>
+          <h2 id="analyzerHeading" class="section-title">Password Analyzer Dashboard</h2>
+          <p class="section-desc">
+            Type or paste a password below to evaluate its cryptographic entropy, estimated crack time, and structural weaknesses.
+          </p>
+        </div>
+
+        <div class="analyzer-grid">
+          <!-- Left / Primary Card: Input, Strength Meter, Metrics -->
+          <div class="glass-card analyzer-main">
+            <div class="card-header-row">
+              <h3 class="card-title">Password Input</h3>
+              <span class="privacy-note">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Never saved or transmitted
+              </span>
+            </div>
+
+            <div class="password-input-group">
+              <label for="passwordInput" class="sr-only">Enter password to analyze</label>
+              <input
+                type="password"
+                id="passwordInput"
+                class="password-input"
+                placeholder="Enter a password to test..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                maxlength="256"
+              />
+              <div class="input-actions">
+                <button
+                  type="button"
+                  id="toggleVisibilityBtn"
+                  class="icon-btn"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  title="Show or hide password"
+                >
+                  <!-- Eye Open SVG (shown when hidden) -->
+                  <svg id="eyeOpenIcon" class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <!-- Eye Off SVG (shown when visible) -->
+                  <svg id="eyeClosedIcon" class="icon-md hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <path d="m1 1 22 22" />
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="analyzer-toolbar">
+              <button type="button" id="copyAnalyzerBtn" class="btn btn-outline btn-sm" disabled>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy Password</span>
+              </button>
+
+              <button type="button" id="resetAnalyzerBtn" class="btn btn-ghost btn-sm" disabled>
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Strength Meter -->
+            <div class="meter-block" data-level="none" id="strengthMeterBlock">
+              <div class="meter-header">
+                <span class="meter-caption">Strength Rating</span>
+                <span class="strength-badge" id="strengthBadge" aria-live="polite">Awaiting Input</span>
+              </div>
+
+              <!-- 5-Segment & Smooth Fill Meter -->
+              <div
+                class="meter-track"
+                role="progressbar"
+                aria-label="Password strength"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="strengthProgressBar"
+              >
+                <div class="meter-fill" id="meterFill"></div>
+              </div>
+
+              <div class="meter-scale" aria-hidden="true">
+                <span class="scale-step" data-step="1">Very Weak</span>
+                <span class="scale-step" data-step="2">Weak</span>
+                <span class="scale-step" data-step="3">Medium</span>
+                <span class="scale-step" data-step="4">Strong</span>
+                <span class="scale-step" data-step="5">Very Strong</span>
+              </div>
+            </div>
+
+            <!-- Real-Time Metrics Grid -->
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">Score</span>
+                <span class="metric-value" id="scoreValue">0 / 100</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Entropy</span>
+                <span class="metric-value" id="entropyValue">0 bits</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Est. Crack Time</span>
+                <span class="metric-value" id="crackTimeValue">—</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Length / Unique</span>
+                <span class="metric-value" id="lengthUniqueValue">0 / 0</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Diagnostic Feedback -->
+            <div class="feedback-panel" id="feedbackPanel" aria-live="polite">
+              <div class="feedback-header">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4" />
+                  <path d="M12 8h.01" />
+                </svg>
+                <span>Analysis Insights</span>
+              </div>
+              <ul class="feedback-list" id="feedbackList">
+                <li>Start typing a password to receive real-time diagnostic feedback.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Card: 8-Point Security Checklist & Composition -->
+          <aside class="glass-card analyzer-sidebar" aria-label="Security checklist">
+            <div class="card-header-row">
+              <h3 class="card-title">Security Checklist</h3>
+              <span class="checklist-counter" id="checklistCounter">0 / 8 Passed</span>
+            </div>
+
+            <ul class="checklist" id="securityChecklist">
+              <li class="check-item" data-check="min8">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">Minimum 8 characters</span>
+                  <span class="check-hint">Baseline length requirement</span>
+                </div>
+              </li>
+              <li class="check-item" data-check="min12">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">Minimum 12 characters</span>
+                  <span class="check-hint">Recommended for stronger security</span>
+                </div>
+              </li>
+              <li class="check-item" data-check="uppercase">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">Uppercase letters (A–Z)</span>
+                  <span class="check-hint">Expands character pool</span>
+                </div>
+              </li>
+              <li class="check-item" data-check="lowercase">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">Lowercase letters (a–z)</span>
+                  <span class="check-hint">Mixed case adds resilience</span>
+                </div>
+              </li>
+              <li class="check-item" data-check="numbers">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">Numbers (0–9)</span>
+                  <span class="check-hint">Includes numeric digits</span>
+                </div>
+              </li>
+              <li class="check-item" data-check="special">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">Special characters (!@#$...)</span>
+                  <span class="check-hint">Symbols dramatically raise entropy</span>
+                </div>
+              </li>
+              <li class="check-item" data-check="noCommon">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">No common password patterns</span>
+                  <span class="check-hint">Checks dictionary words &amp; sequences</span>
+                </div>
+              </li>
+              <li class="check-item" data-check="noRepeats">
+                <span class="check-icon" aria-hidden="true"></span>
+                <div class="check-text">
+                  <span class="check-label">No repeated characters</span>
+                  <span class="check-hint">Avoids runs like "aaa" or low variety</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Character Composition Pills -->
+            <div class="composition-box">
+              <span class="composition-title">Character Breakdown</span>
+              <div class="composition-pills">
+                <div class="comp-pill">
+                  <span class="comp-label">Upper</span>
+                  <span class="comp-count" id="countUpper">0</span>
+                </div>
+                <div class="comp-pill">
+                  <span class="comp-label">Lower</span>
+                  <span class="comp-count" id="countLower">0</span>
+                </div>
+                <div class="comp-pill">
+                  <span class="comp-label">Digits</span>
+                  <span class="comp-count" id="countDigits">0</span>
+                </div>
+                <div class="comp-pill">
+                  <span class="comp-label">Symbols</span>
+                  <span class="comp-count" id="countSymbols">0</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Password Generator Section -->
+    <section class="section" id="generator" aria-labelledby="generatorHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Cryptographic CSPRNG</span>
+          <h2 id="generatorHeading" class="section-title">Secure Password Generator</h2>
+          <p class="section-desc">
+            Generate unbiased, high-entropy passwords using your browser's built-in <code>crypto.getRandomValues()</code> API.
+          </p>
+        </div>
+
+        <div class="glass-card generator-card">
+          <!-- Generated Output Display -->
+          <div class="generator-output-wrap">
+            <label for="generatedPasswordOutput" class="sr-only">Generated password</label>
+            <input
+              type="text"
+              id="generatedPasswordOutput"
+              class="generator-output"
+              readonly
+              aria-label="Generated password"
+              value=""
+            />
+            <div class="generator-output-actions">
+              <button
+                type="button"
+                id="copyGeneratedBtn"
+                class="btn btn-primary btn-sm"
+                title="Copy generated password"
+              >
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy</span>
+              </button>
+              <button
+                type="button"
+                id="regenerateBtn"
+                class="btn btn-secondary btn-sm"
+                title="Generate a new password"
+              >
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 2v6h-6" />
+                  <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+                  <path d="M3 22v-6h6" />
+                  <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+                </svg>
+                <span>Regenerate</span>
+              </button>
+              <button
+                type="button"
+                id="analyzeGeneratedBtn"
+                class="btn btn-outline btn-sm"
+                title="Load into Password Analyzer"
+              >
+                <span>Analyze</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="generator-meta-row">
+            <span class="gen-strength-pill" id="genStrengthPreview">Strength: —</span>
+            <span class="gen-warning" id="genOptionWarning" role="status" aria-live="polite"></span>
+          </div>
+
+          <!-- Generator Controls -->
+          <div class="generator-controls">
+            <!-- Length Slider & Number Input -->
+            <div class="length-control">
+              <div class="length-header">
+                <label for="lengthSlider" class="control-label">Password Length</label>
+                <div class="length-input-group">
+                  <button type="button" id="decreaseLengthBtn" class="step-btn" aria-label="Decrease length">−</button>
+                  <input
+                    type="number"
+                    id="lengthNumberInput"
+                    class="length-number"
+                    min="6"
+                    max="64"
+                    value="16"
+                    aria-label="Password length value"
+                  />
+                  <button type="button" id="increaseLengthBtn" class="step-btn" aria-label="Increase length">+</button>
+                </div>
+              </div>
+              <input
+                type="range"
+                id="lengthSlider"
+                class="length-slider"
+                min="6"
+                max="64"
+                value="16"
+              />
+              <div class="slider-markers" aria-hidden="true">
+                <span>6</span>
+                <span>20</span>
+                <span>35</span>
+                <span>50</span>
+                <span>64</span>
+              </div>
+            </div>
+
+            <!-- Character Set Options -->
+            <div class="options-grid">
+              <label class="option-card">
+                <input type="checkbox" id="optUppercase" class="option-checkbox" checked />
+                <span class="option-custom-box" aria-hidden="true"></span>
+                <span class="option-info">
+                  <span class="option-title">Uppercase</span>
+                  <span class="option-sample">A – Z</span>
+                </span>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" id="optLowercase" class="option-checkbox" checked />
+                <span class="option-custom-box" aria-hidden="true"></span>
+                <span class="option-info">
+                  <span class="option-title">Lowercase</span>
+                  <span class="option-sample">a – z</span>
+                </span>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" id="optNumbers" class="option-checkbox" checked />
+                <span class="option-custom-box" aria-hidden="true"></span>
+                <span class="option-info">
+                  <span class="option-title">Numbers</span>
+                  <span class="option-sample">0 – 9</span>
+                </span>
+              </label>
+
+              <label class="option-card">
+                <input type="checkbox" id="optSymbols" class="option-checkbox" checked />
+                <span class="option-custom-box" aria-hidden="true"></span>
+                <span class="option-info">
+                  <span class="option-title">Symbols</span>
+                  <span class="option-sample">!@#$%^&amp;*</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Recommendations Section -->
+    <section class="section" id="tips" aria-labelledby="tipsHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Best Practices</span>
+          <h2 id="tipsHeading" class="section-title">Security Recommendations</h2>
+          <p class="section-desc">
+            Practical habits that dramatically reduce the risk of credential stuffing, brute-force attacks, and account takeover.
+          </p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="glass-card tip-card">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+              </svg>
+            </div>
+            <h3 class="tip-title">Prioritize Length Over Complexity</h3>
+            <p class="tip-body">
+              Every extra character multiplies the search space exponentially. A 16-character passphrase is far harder to crack than an 8-character password full of symbols.
+            </p>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
+            <h3 class="tip-title">Never Reuse Passwords</h3>
+            <p class="tip-body">
+              If one website suffers a data breach, attackers use automated credential-stuffing bots to test that same email and password across banking, email, and social accounts.
+            </p>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="tip-title">Enable Multi-Factor Authentication</h3>
+            <p class="tip-body">
+              Pair strong passwords with an authenticator app or hardware security key (FIDO2/WebAuthn). Even a leaked password won't grant access without the second factor.
+            </p>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+                <path d="M10 9H8" />
+              </svg>
+            </div>
+            <h3 class="tip-title">Avoid Predictable Substitutions</h3>
+            <p class="tip-body">
+              Modern cracking dictionaries automatically test common "leetspeak" swaps like <code>P@ssw0rd123</code> or <code>Adm1n!</code>. Rely on true randomness instead.
+            </p>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 15h8" />
+                <path d="M9 9h.01" />
+                <path d="M15 9h.01" />
+              </svg>
+            </div>
+            <h3 class="tip-title">Skip Personal Information</h3>
+            <p class="tip-body">
+              Birthdays, pet names, graduation years, and keyboard walks (<code>qwerty</code>, <code>123456</code>) are among the first candidates targeted in social-engineering and rule-based attacks.
+            </p>
+          </article>
+
+          <article class="glass-card tip-card">
+            <div class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <h3 class="tip-title">Use a Reputable Password Manager</h3>
+            <p class="tip-body">
+              You only need to remember one strong master passphrase. Let an encrypted vault generate and autofill unique 16+ character passwords for every service.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Project Section -->
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="glass-card about-card">
+          <div class="about-grid">
+            <div class="about-content">
+              <span class="section-tag">Architecture &amp; Privacy</span>
+              <h2 id="aboutHeading" class="section-title">About This Project</h2>
+              <p class="about-text">
+                <strong>Password Strength Analyzer</strong> is a pure client-side cybersecurity utility built with
+                semantic HTML5, modern CSS3, and modular Vanilla JavaScript — with zero third-party libraries,
+                zero tracking, and zero network requests.
+              </p>
+              <p class="about-text">
+                Strength scores are calculated honestly from password entropy (character pool size × length),
+                penalized when common dictionary patterns, leetspeak variants, keyboard sequences, or repeated
+                characters are detected.
+              </p>
+            </div>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <span class="pillar-badge">01</span>
+                <div>
+                  <h4>Real Entropy &amp; Crack-Time Math</h4>
+                  <p>Estimates offline GPU brute-force time at 10 billion guesses/sec adjusted for pattern penalties.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-badge">02</span>
+                <div>
+                  <h4>Unbiased Web Crypto Generation</h4>
+                  <p>Uses <code>crypto.getRandomValues()</code> with rejection sampling and Fisher–Yates shuffling.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-badge">03</span>
+                <div>
+                  <h4>Strict Local Privacy</h4>
+                  <p>No backend, no cookies, and no <code>localStorage</code> persistence. Clear anytime with one click.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo">PASSWORD STRENGTH ANALYZER</span>
+        <p class="footer-tagline">
+          Client-side password diagnostics &amp; secure generation. Built with HTML5, CSS3 &amp; Vanilla JS.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#analyzer">Analyzer</a>
+        <a href="#generator">Generator</a>
+        <a href="#tips">Security Tips</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>100% Local Processing • No Passwords Stored</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
